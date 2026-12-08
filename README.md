@@ -89,3 +89,14 @@
 - [انتقال باینری TL در سورس EitaaBun](https://github.com/ghaemifard/EitaaBun/blob/7c03eaf0c8de5d81822441a179413e5ea18e8db2/src/mtproto/connection.js)
 - [راهنمای مجوزهای وردپرس](https://developer.wordpress.org/plugins/users/roles-and-capabilities/)
 - [راهنمای بارگذاری کلاس‌ها در Composer](https://getcomposer.org/doc/01-basic-usage.md#autoloading)
+
+## وضعیت پیاده‌سازی
+
+مرحلهٔ M0 شامل اسکلت هسته و افزونه و [یادداشت پروتکل ورود](docs/m0-auth-reference.md) است. برای اجرای بررسی‌های اسکلت، از PHP 8.3 یا 8.4 و Composer استفاده کنید.
+
+```bash
+composer --working-dir=packages/core validate --strict
+composer --working-dir=packages/core install
+composer --working-dir=packages/core test
+php -l plugins/wordpress/eitaa-dashboard/eitaa-dashboard.php
+```
