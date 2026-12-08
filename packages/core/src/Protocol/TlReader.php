@@ -39,6 +39,11 @@ final class TlReader
         return $value;
     }
 
+    public function skipLong(): void
+    {
+        $this->read(8);
+    }
+
     public function finish(): void
     {
         if ($this->offset !== strlen($this->data)) {

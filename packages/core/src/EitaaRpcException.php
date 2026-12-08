@@ -14,6 +14,6 @@ final class EitaaRpcException extends RuntimeException
     {
         $this->reason = preg_match('/\A[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\z/D', $description) === 1
             && strlen($description) <= 80 ? $description : null;
-        parent::__construct('Eitaa rejected the send-code request.', $rpcCode);
+        parent::__construct('Eitaa rejected the request.', $rpcCode);
     }
 }

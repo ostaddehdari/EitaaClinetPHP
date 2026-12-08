@@ -6,7 +6,8 @@
     "require": {
         "php": "^8.3",
         "ext-curl": "*",
-        "ext-zlib": "*"
+        "ext-zlib": "*",
+        "ext-openssl": "*"
     },
     "autoload": {
         "psr-4": {
@@ -16,7 +17,8 @@
     "scripts": {
         "test": [
             "@php tests/autoload-smoke.php",
-            "@php tests/send-code.php"
+            "@php tests/send-code.php",
+            "@php tests/session.php"
         ]
     }
 }

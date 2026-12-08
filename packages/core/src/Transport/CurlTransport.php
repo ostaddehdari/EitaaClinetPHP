@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Ostaddehdari\EitaaClient\Transport;
 
 use CurlHandle;
-use Ostaddehdari\EitaaClient\Protocol\SendCodeCodec;
+use Ostaddehdari\EitaaClient\Protocol\TlPacket;
 
 final class CurlTransport implements BinaryTransport
 {
@@ -31,7 +31,7 @@ final class CurlTransport implements BinaryTransport
             CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_WRITEFUNCTION => static function (CurlHandle $handle, string $chunk) use (&$response, &$tooLarge): int {
                 $size = strlen($chunk);
-                if ($size > SendCodeCodec::MAX_RESPONSE_BYTES - strlen($response)) {
+                if ($size > TlPacket::MAX_RESPONSE_BYTES - strlen($response)) {
                     $tooLarge = true;
                     return 0;
                 }

@@ -4,71 +4,39 @@ declare(strict_types=1);
 
 namespace Ostaddehdari\EitaaClient\Protocol;
 
-use InvalidArgumentException;
 use Ostaddehdari\EitaaClient\CodeChallenge;
-use Ostaddehdari\EitaaClient\EitaaRpcException;
 use UnexpectedValueException;
 
 final class SendCodeCodec
 {
-    public const MAX_RESPONSE_BYTES = 1_048_576;
+    public const MAX_RESPONSE_BYTES = TlPacket::MAX_RESPONSE_BYTES;
 
     private const INT_SEND_CODE = -1502141361;
     private const INT_CODE_SETTINGS = -557924733;
-    private const INT_EITAA_OBJECT = 2059302893;
-    private const INT_GZIP_PACKED = 812830625;
     private const INT_SENT_CODE = 1577067778;
-    private const INT_RPC_ERROR = -994444869;
 
     public function encode(string $phone, int $apiId, string $apiHash, string $webId): string
     {
         $query = pack('V', self::INT_SEND_CODE)
-            . self::bytes($phone)
+            . TlPacket::bytes($phone)
             . pack('V', $apiId)
-            . self::bytes($apiHash)
+            . TlPacket::bytes($apiHash)
             . pack('VV', self::INT_CODE_SETTINGS, 0);
 
-        return pack('V', self::INT_EITAA_OBJECT)
-            . self::bytes('')
-            . self::bytes($webId)
-            . self::bytes($query)
-            . pack('V', 133);
+        return TlPacket::wrap($query, $webId);
     }
 
     public function decode(string $response, string $phone, string $webId): CodeChallenge
     {
-        for ($depth = 0; $depth < 5; ++$depth) {
-            if (strlen($response) > self::MAX_RESPONSE_BYTES) {
-                throw new UnexpectedValueException('Eitaa response exceeds the size limit.');
-            }
-
-            $reader = new TlReader($response);
-            $type = $reader->int();
-
-            if ($type === self::INT_SENT_CODE) {
-                $result = $this->readChallenge($reader, $phone, $webId);
-                $reader->finish();
-
-                return $result;
-            }
-
-            if ($type === self::INT_RPC_ERROR) {
-                $code = $reader->int();
-                $description = $reader->bytes();
-                $reader->finish();
-
-                throw new EitaaRpcException($code, $description);
-            }
-
-            $response = match ($type) {
-                self::INT_EITAA_OBJECT => $this->unwrap($reader),
-                self::INT_GZIP_PACKED => $this->decompress($reader->bytes()),
-                default => throw new UnexpectedValueException('Unknown Eitaa send-code response.'),
-            };
-            $reader->finish();
+        [$type, $reader] = TlPacket::response($response);
+        if ($type !== self::INT_SENT_CODE) {
+            throw new UnexpectedValueException('Unknown Eitaa send-code response.');
         }
 
-        throw new UnexpectedValueException('Too many nested Eitaa response wrappers.');
+        $challenge = $this->readChallenge($reader, $phone, $webId);
+        $reader->finish();
+
+        return $challenge;
     }
 
     private function readChallenge(TlReader $reader, string $phone, string $webId): CodeChallenge
@@ -106,38 +74,5 @@ final class SendCodeCodec
         $reader->bytes();
 
         return null;
-    }
-
-    private function unwrap(TlReader $reader): string
-    {
-        $reader->bytes(); // Token
-        $reader->bytes(); // Web ID
-        $payload = $reader->bytes();
-        $reader->int(); // Layer
-
-        return $payload;
-    }
-
-    private function decompress(string $compressed): string
-    {
-        $decoded = @gzdecode($compressed, self::MAX_RESPONSE_BYTES);
-        if ($decoded === false) {
-            throw new UnexpectedValueException('Invalid or oversized compressed TL response.');
-        }
-
-        return $decoded;
-    }
-
-    private static function bytes(string $value): string
-    {
-        $length = strlen($value);
-        if ($length > 0xffffff) {
-            throw new InvalidArgumentException('TL byte string is too long.');
-        }
-
-        $header = $length <= 253 ? chr($length) : "\xfe" . substr(pack('V', $length), 0, 3);
-        $padding = (4 - (($length + strlen($header)) % 4)) % 4;
-
-        return $header . $value . str_repeat("\0", $padding);
     }
 }
