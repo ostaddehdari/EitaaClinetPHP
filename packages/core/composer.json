@@ -4,7 +4,9 @@
     "type": "library",
     "license": "proprietary",
     "require": {
-        "php": "^8.3"
+        "php": "^8.3",
+        "ext-curl": "*",
+        "ext-zlib": "*"
     },
     "autoload": {
         "psr-4": {
@@ -12,6 +14,9 @@
         }
     },
     "scripts": {
-        "test": "@php tests/autoload-smoke.php"
+        "test": [
+            "@php tests/autoload-smoke.php",
+            "@php tests/send-code.php"
+        ]
     }
 }

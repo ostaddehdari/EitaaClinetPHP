@@ -100,3 +100,5 @@ composer --working-dir=packages/core install
 composer --working-dir=packages/core test
 php -l plugins/wordpress/eitaa-dashboard/eitaa-dashboard.php
 ```
+
+مرحلهٔ M1 درخواست کد ایتا و آزمون تطبیق باینری با مرجع را اضافه می‌کند. [راهنمای آزمون آفلاین و ارسال درخواست واقعی](docs/m1-send-code.md) روش اجرا با PHP و Composer را توضیح می‌دهد.
