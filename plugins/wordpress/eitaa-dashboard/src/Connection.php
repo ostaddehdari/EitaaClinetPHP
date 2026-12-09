@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Ostaddehdari\EitaaDashboard;
 
-use Ostaddehdari\EitaaClient\AuthSession;
-use Ostaddehdari\EitaaClient\CodeChallenge;
-use Ostaddehdari\EitaaClient\EitaaClient;
-use Ostaddehdari\EitaaClient\EitaaRpcException;
+use Ostaddehdari\EitaaDashboard\Vendor\EitaaClient\AuthSession;
+use Ostaddehdari\EitaaDashboard\Vendor\EitaaClient\CodeChallenge;
+use Ostaddehdari\EitaaDashboard\Vendor\EitaaClient\EitaaClient;
+use Ostaddehdari\EitaaDashboard\Vendor\EitaaClient\EitaaRpcException;
 use SensitiveParameter;
 
 final readonly class Connection

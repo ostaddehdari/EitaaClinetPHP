@@ -2,7 +2,7 @@
 /**
  * Plugin Name: داشبورد ایتا
  * Description: اتصال حساب ایتا از پیشخوان وردپرس با کلاینت غیررسمی PHP.
- * Version: 0.1.0-dev
+ * Version: 0.1.0
  * Requires at least: 6.5
  * Requires PHP: 8.3
  * Text Domain: eitaa-dashboard

@@ -6,8 +6,8 @@ namespace Ostaddehdari\EitaaDashboard;
 
 use InvalidArgumentException;
 use JsonException;
-use Ostaddehdari\EitaaClient\EitaaClient;
-use Ostaddehdari\EitaaClient\Transport\TransportException;
+use Ostaddehdari\EitaaDashboard\Vendor\EitaaClient\EitaaClient;
+use Ostaddehdari\EitaaDashboard\Vendor\EitaaClient\Transport\TransportException;
 use RuntimeException;
 
 final readonly class Admin

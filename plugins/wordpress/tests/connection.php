@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Ostaddehdari\EitaaClient\EitaaClient;
-use Ostaddehdari\EitaaClient\Transport\BinaryTransport;
-use Ostaddehdari\EitaaClient\Transport\TransportException;
+use Ostaddehdari\EitaaDashboard\Vendor\EitaaClient\EitaaClient;
+use Ostaddehdari\EitaaDashboard\Vendor\EitaaClient\Transport\BinaryTransport;
+use Ostaddehdari\EitaaDashboard\Vendor\EitaaClient\Transport\TransportException;
 use Ostaddehdari\EitaaDashboard\Connection;
 use Ostaddehdari\EitaaDashboard\OptionStore;
 

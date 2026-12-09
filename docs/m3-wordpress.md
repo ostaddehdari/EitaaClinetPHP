@@ -37,7 +37,7 @@ define('EITAA_DASHBOARD_KEY', 'REPLACE_WITH_BASE64_32_BYTE_KEY');
 از ریشهٔ مخزن و در محیط توسعه اجرا کنید.
 
 ```bash
-bash plugins/wordpress/build-plugin.sh
+bash plugins/wordpress/build-plugin.sh dist/eitaa-dashboard-m3-preview.zip
 preview_dir="$(mktemp -d)"
 unzip -q dist/eitaa-dashboard-m3-preview.zip -d "$preview_dir"
 php plugins/wordpress/tests/connection.php "$preview_dir/eitaa-dashboard"

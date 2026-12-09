@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Ostaddehdari\EitaaDashboard;
 
-use Ostaddehdari\EitaaClient\Session\AuthenticatedCipher;
+use Ostaddehdari\EitaaDashboard\Vendor\EitaaClient\Session\AuthenticatedCipher;
 use RuntimeException;
 use SensitiveParameter;
 
